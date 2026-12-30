@@ -20,10 +20,13 @@ from subject.source import schedules,download
 ENTITY="calendar.garbage_collection"
 TODAY=date(2026,12,30)
 TZ=ZoneInfo("America/Toronto")
+SECTOR_MAP = """<a href="https://ville.farnham.qc.ca/wp-content/uploads/2024/11/Carte-Ville-calendrier-V1-2025.pdf">Secteurs de collecte</a>"""
 LINKS="""<a href="/wp-content/uploads/2026/11/Calendrier-Janvier-avril-2027.pdf">
  <strong>Janvier à avril 2027</strong></a>
  <a href="https://ville.farnham.qc.ca/wp-content/uploads/2026/09/Calendrier-sept-dec-2026.pdf">
  Septembre à décembre 2026</a>"""
+# Farnham includes the sector map in both desktop and mobile navigation.
+CITY_PAGE = SECTOR_MAP * 2 + LINKS
 ISSUES=discover(LINKS,TODAY)
 JAN=ISSUES[1]
 DATES={
@@ -174,6 +177,21 @@ class TestSync(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(discover(page,date(2027,5,2))),1)
         self.assertEqual(len(discover(LINKS+LINKS,TODAY)),2)
 
+    def test_navigation_map_does_not_block_calendar(self):
+        self.assertEqual(discover(CITY_PAGE, TODAY), ISSUES)
+        self.assertEqual(discover(CITY_PAGE, date(2027, 1, 1)), [JAN])
+        updated_map = SECTOR_MAP.replace("2025", "2027").replace("Secteurs de collecte", "")
+        self.assertEqual(discover(LINKS + updated_map, TODAY), ISSUES)
+
+    def test_map_alone_is_not_a_calendar(self):
+        with self.assertRaisesRegex(Review, "No current or upcoming"):
+            discover(SECTOR_MAP, TODAY)
+
+    def test_unknown_schedule_still_requires_review(self):
+        unknown = '<a href="/Calendrier-municipal-2027.pdf">Calendrier municipal 2027</a>'
+        with self.assertRaisesRegex(Review, "Calendrier-municipal-2027.pdf"):
+            discover(CITY_PAGE + unknown, TODAY)
+
     def test_link_mismatch_and_stale_page(self):
         for html in (LINKS.replace("avril 2027","avril 2028"),"",'<a href="https://example.org/Calendrier-mai-aout-2027.pdf">Mai à août 2027</a>'):
             with self.assertRaises(Review):
@@ -192,7 +210,7 @@ class TestSync(unittest.IsolatedAsyncioTestCase):
 
     @unittest.skipUnless(PDF_DIR,"Set FARNHAM_PDFS to a folder with jan.pdf and sep.pdf")
     async def test_real_editions_and_cache(self):
-        session=Session({PAGE:Response(LINKS.encode())})
+        session=Session({PAGE:Response(CITY_PAGE.encode())})
         for issue,name in zip(ISSUES,("sep","jan")):
             session.responses[issue.url]=Response((Path(PDF_DIR)/(name+".pdf")).read_bytes(),headers={"ETag":'"test"'})
         issues,cache=await schedules(self.hass,session,TODAY,{})

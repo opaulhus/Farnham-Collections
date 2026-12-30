@@ -2,7 +2,11 @@
 
 Farnham Collections adds missing Sector C pickups from [Farnham’s municipal calendar](https://ville.farnham.qc.ca/ville/informations/calendrier-municipal/) to an existing Home Assistant Local Calendar. It checks daily and flags conflicting dates for review.
 
-Version 1.0.0 targets Home Assistant Core 2026.12. Setup and controls are available in English and French. Pickup titles are in English.
+Version 1.0.1 targets Home Assistant Core 2026.12. Setup and controls are available in English and French. Pickup titles are in English.
+
+### Updating from 1.0.0
+
+Version 1.0.1 skips the sector map linked in Farnham’s menus. The map’s filename triggered an “Unrecognized municipal calendar link” alert before the integration could read the pickup schedules. Update or redownload the integration in HACS, then restart Home Assistant. Keep your current integration and calendar settings. The next successful check clears the alert.
 
 ## Install with HACS
 

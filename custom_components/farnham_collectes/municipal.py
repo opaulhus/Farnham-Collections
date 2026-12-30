@@ -95,10 +95,16 @@ def discover(html, today):
         if not safe_url(url) or not path.lower().endswith(".pdf"):
             continue
         filename = path.rsplit("/",1)[-1]
+        # Farnham links the sector map from both menus. Its filename also
+        # contains "calendrier" and a year, even when the map is current.
+        name = ascii_text(filename)
+        if name.startswith(("carte ", "plan ")) or ascii_text(label) == "secteurs de collecte":
+            continue
         byname, bytext = identify(filename), identify(label)
         if not byname and not bytext:
-            if "calendrier" in ascii_text(filename) and "20" in filename:
-                raise Review("Unrecognized municipal calendar link. Check the city's calendar.")
+            if "calendrier" in name and "20" in filename:
+                display = re.sub(r"[^\w. -]", "_", filename)[:120]
+                raise Review(f"Unrecognized municipal calendar link ({display}). Check the city's calendar.")
             continue
         if byname and bytext and byname != bytext:
             raise Review("Calendar link and filename disagree.")
