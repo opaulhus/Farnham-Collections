@@ -1,0 +1,17 @@
+{
+  "title": "Farnham Collections",
+  "config": {
+    "step": {"user": {
+      "title": "Farnham · Secteur C",
+      "description": "Choisissez votre calendrier local existant. Les PDF de la Ville sont vérifiés au démarrage et chaque jour à 9 h. Seules les collectes manquantes à partir d’aujourd’hui sont ajoutées. Désactivez l’ajout automatique pour obtenir un aperçu.",
+      "data": {"calendar": "Calendrier des collectes", "auto_add": "Ajouter automatiquement les collectes"}
+    }},
+    "error": {"not_local": "Sélectionnez un calendrier de l’intégration Calendrier local.", "not_ready": "Activez ce calendrier et réessayez."},
+    "abort": {"already_configured": "Farnham Collections est déjà configuré."}
+  },
+  "entity": {
+    "sensor": {"status": {"name": "État de la synchronisation"}, "last_check": {"name": "Dernière vérification"}, "published_through": {"name": "Calendrier publié jusqu’au"}},
+    "button": {"check_now": {"name": "Vérifier maintenant"}},
+    "switch": {"auto_add": {"name": "Ajouter automatiquement les collectes"}}
+  }
+}

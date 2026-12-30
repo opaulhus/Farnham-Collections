@@ -1,0 +1,24 @@
+{
+  "domain": "farnham_collectes",
+  "name": "Farnham Collections",
+  "after_dependencies": [
+    "local_calendar"
+  ],
+  "codeowners": [
+    "@opaulhus"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "calendar",
+    "persistent_notification"
+  ],
+  "documentation": "https://github.com/opaulhus/Farnham-Collections#readme",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/opaulhus/Farnham-Collections/issues",
+  "requirements": [
+    "pypdf==6.21.4"
+  ],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

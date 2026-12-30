@@ -1,0 +1,17 @@
+{
+  "title": "Farnham Collections",
+  "config": {
+    "step": {"user": {
+      "title": "Farnham · Sector C",
+      "description": "Choose your existing Local Calendar. Check the city's PDFs at startup and daily at 9 AM. Only missing pickups from today onward are added. Leave automatic additions off for a preview.",
+      "data": {"calendar": "Collection calendar", "auto_add": "Automatically add pickups"}
+    }},
+    "error": {"not_local": "Choose a calendar from the Local Calendar integration.", "not_ready": "Enable this calendar and try again."},
+    "abort": {"already_configured": "Farnham Collections is already configured."}
+  },
+  "entity": {
+    "sensor": {"status": {"name": "Sync status"}, "last_check": {"name": "Last check"}, "published_through": {"name": "Published through"}},
+    "button": {"check_now": {"name": "Check now"}},
+    "switch": {"auto_add": {"name": "Automatically add pickups"}}
+  }
+}
